@@ -8,6 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Organizar arquivos
+        run: |
+          mkdir -p www assets
+          cp index.html www/index.html
+          cp icon-512.png icon-maskable-512.png assets/
       - uses: actions/setup-node@v4
         with:
           node-version: 20
