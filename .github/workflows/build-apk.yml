@@ -2,7 +2,7 @@ name: Gerar APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main, master, 'feat/gordin-player-2.0-foundation']
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,6 +20,19 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Validar sintaxe JavaScript
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>', html, flags=re.S | re.I)
+          inline = [s for s in scripts if s.strip()]
+          if not inline:
+              raise SystemExit('Nenhum script JavaScript inline encontrado')
+          Path('/tmp/gordin-inline.js').write_text('\\n'.join(inline), encoding='utf-8')
+          PY
+          node --check /tmp/gordin-inline.js
       - name: Baixar leitor de capas
         run: |
           curl -fsSL -o www/jsmediatags.min.js https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js
