@@ -193,15 +193,18 @@ ft.onkeydown=e=>{if(e.key==="ArrowUp"||e.key==="ArrowRight")setP(p+.02);if(e.key
 const N=16;[0,1].forEach(c=>{const d=$("#l"+c);for(let k=0;k<N;k++){const i=document.createElement("i");i.style.setProperty("--c",k<9?"#3df01a":k<13?"#f2d11f":"#ff3b2f");d.append(i)}});
 const lab=["+12","+6","0","-6","-12","-24","-30","-36","-∞"];[$("#sc"),$("#sc2")].forEach(s=>lab.forEach(l=>{const x=document.createElement("span");x.textContent=l;s.append(x)}));
 function setup(){if(ctx)return;try{ctx=new(window.AudioContext||window.webkitAudioContext)();const s=ctx.createMediaElementSource(a),sp=ctx.createChannelSplitter(2);gn=ctx.createGain();gn.gain.value=g();a.volume=1;s.connect(gn);gn.connect(ctx.destination);gn.connect(sp);an=[0,1].map(c=>{const n=ctx.createAnalyser();n.fftSize=512;sp.connect(n,c);return n});const v=ctx.createAnalyser();v.fftSize=256;v.smoothingTimeConstant=.78;gn.connect(v);an.push(v)}catch(e){ctx=null;gn=null;an=[]}}
-const cv=$("#cv").getContext("2d"),fd=new Uint8Array(128),NB=96;
+const cv=$("#cv").getContext("2d"),fd=new Uint8Array(128),wave=[new Uint8Array(512),new Uint8Array(512)],NB=96;
+let vizFrame=0;
 function loop(){
+ if(document.hidden){vizFrame=0;return}
  const play=an.length&&!a.paused;if(play)an[2].getByteFrequencyData(fd);
  cv.clearRect(0,0,760,760);cv.save();cv.translate(380,380);cv.strokeStyle=ACC;cv.shadowColor=ACC;cv.shadowBlur=14;cv.lineCap="round";cv.lineWidth=5;
  for(let k=0;k<NB;k++){const m=k<NB/2?k:NB-k,v=play?fd[Math.floor(m/(NB/2)*70)+1]/255:0,l=7+v*v*95,an_=k/NB*Math.PI*2-Math.PI/2,c=Math.cos(an_),s=Math.sin(an_);cv.beginPath();cv.moveTo(c*246,s*246);cv.lineTo(c*(246+l),s*(246+l));cv.stroke()}
  cv.lineWidth=8;cv.beginPath();cv.arc(0,0,225,0,7);cv.stroke();cv.restore();
- [0,1].forEach(c=>{let v=0;if(play){const b=new Uint8Array(512);an[c].getByteTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x-128));v=Math.min(1,m/128*1.5)}
+ [0,1].forEach(c=>{let v=0;if(play){const b=wave[c];an[c].getByteTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x-128));v=Math.min(1,m/128*1.5)}
   lv[c]=Math.max(v,lv[c]-.04);const on=Math.round(lv[c]*N);[...$("#l"+c).children].forEach((l,k)=>l.classList.toggle("on",k<on))});
- requestAnimationFrame(loop)}
+ vizFrame=requestAnimationFrame(loop)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(vizFrame)cancelAnimationFrame(vizFrame);vizFrame=0}else if(!vizFrame)loop()});
 let endAt=0,tick;const tmb=$("#tm"),chips=$("#chips");
 tmb.onclick=()=>{chips.hidden=!chips.hidden;tmb.setAttribute("aria-expanded",String(!chips.hidden))};
 chips.onclick=e=>{const b=e.target.closest("button");if(!b)return;const m=+b.dataset.m;chips.hidden=true;tmb.setAttribute("aria-expanded","false");clearInterval(tick);if(!m){endAt=0;$("#tml").textContent="Temporizador";tmb.classList.remove("on");return toast("Temporizador desligado")}endAt=Date.now()+m*60000;tmb.classList.add("on");toast("A música vai parar em "+m+" min");tick=setInterval(tt,1000);tt()};
