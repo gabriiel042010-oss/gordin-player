@@ -89,7 +89,7 @@ li .x{color:var(--mute);width:28px;height:28px}
 <body>
 <div class="app">
  <aside class="box side">
-  <span class="logo" style="font-size:62px"><svg viewBox="0 0 64 40"><path fill="#f2b134" d="M4 34L8 8l14 14 10-18 10 18 14-14 4 26zM6 36h52v4H6z"/></svg><b>PG</b><em>SOM MIX</em></span>
+  <span class="logo" style="font-size:62px"><svg viewBox="0 0 64 40"><path fill="#f2b134" d="M4 34L8 8l14 14 10-18 10 18 14-14 4 26zM6 36h52v4H6z"/></svg><b>GORDIN</b><em>PLAYER</em></span>
   <nav class="nav" id="nav">
    <button class="on" data-v="home"><svg class="i" data-i="home"></svg>Início</button>
    <button data-v="music"><svg class="i" data-i="music"></svg>Músicas</button>
@@ -130,7 +130,7 @@ li .x{color:var(--mute);width:28px;height:28px}
 const $=s=>document.querySelector(s),a=new Audio(),P={home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",music:"M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z",list:"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",heart:"M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z",clock:"M12 22a10 10 0 100-20 10 10 0 000 20zM12 6v6l4 2",download:"M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3",sliders:"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",search:"M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3",bars:"M4 20V10M10 20V4M16 20v-8M22 20V8",bell:"M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0",plus:"M12 5v14M5 12h14",folder:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",timer:"M12 22a9 9 0 100-18 9 9 0 000 18zM12 8v5l3 2M9 2h6",shuffle:"M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5",prev:"M6 5h2v14H6zM20 5v14L9 12z",next:"M16 5h2v14h-2zM4 5v14l11-7z",play:"M7 4v16l13-8z",pause:"M6 4h4v16H6zM14 4h4v16h-4z",repeat:"M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3",vol:"M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14",x:"M18 6L6 18M6 6l12 12"},F={prev:1,next:1,play:1,pause:1};
 const S=(n,el)=>{el.setAttribute("viewBox","0 0 24 24");if(F[n]){el.setAttribute("fill","currentColor")}else{el.setAttribute("fill","none");el.setAttribute("stroke","currentColor");el.setAttribute("stroke-width","2");el.setAttribute("stroke-linecap","round");el.setAttribute("stroke-linejoin","round")}el.innerHTML='<path d="'+P[n]+'"/>'};
 document.querySelectorAll("[data-i]").forEach(e=>S(e.dataset.i,e));
-const logo=s=>`<span class="logo" style="font-size:${s}px"><svg viewBox="0 0 64 40"><path fill="#f2b134" d="M4 34L8 8l14 14 10-18 10 18 14-14 4 26zM6 36h52v4H6z"/></svg><b>PG</b></span>`;
+const logo=s=>`<span class="logo" style="font-size:${s}px"><svg viewBox="0 0 64 40"><path fill="#f2b134" d="M4 34L8 8l14 14 10-18 10 18 14-14 4 26zM6 36h52v4H6z"/></svg><b>GORDIN</b></span>`;
 document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=logo(e.dataset.logo));
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
 let T=[],cur=-1,view="home",shuf=false,rep=false,R=[],uid=0,p=60/72,ctx,gn,an=[],lv=[0,0],ACC="#4cf01a";
