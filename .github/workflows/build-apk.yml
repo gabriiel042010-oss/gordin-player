@@ -57,6 +57,12 @@ jobs:
           import android.os.Build;
           import android.content.pm.PackageManager;
           import android.provider.MediaStore;
+          import android.net.Uri;
+          import android.graphics.Bitmap;
+          import android.util.Base64;
+          import android.util.Size;
+          import java.io.ByteArrayOutputStream;
+          import java.io.InputStream;
           import androidx.core.content.ContextCompat;
           import com.getcapacitor.JSArray;
           import com.getcapacitor.JSObject;
@@ -92,7 +98,7 @@ jobs:
             }
             private void doScan(PluginCall call) {
               JSArray arr = new JSArray();
-              String[] proj = { MediaStore.Audio.Media.DATA, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.ALBUM };
+              String[] proj = { MediaStore.Audio.Media.DATA, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.ALBUM_ID };
               try (Cursor c = getContext().getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, proj, MediaStore.Audio.Media.DURATION + " >= 10000", null, MediaStore.Audio.Media.DATA + " ASC")) {
                 if (c != null) {
                   while (c.moveToNext()) {
@@ -104,6 +110,7 @@ jobs:
                     o.put("artist", c.getString(2));
                     o.put("duration", c.getLong(3));
                     o.put("album", c.getString(4));
+                    o.put("albumId", c.getLong(5));
                     arr.put(o);
                   }
                 }
@@ -114,6 +121,20 @@ jobs:
               JSObject r = new JSObject();
               r.put("items", arr);
               call.resolve(r);
+            }
+            @PluginMethod
+            public void cover(PluginCall call) {
+              long albumId = (long) call.getDouble("albumId", -1.0);
+              if (albumId < 0) { JSObject r = new JSObject(); r.put("cover", ""); call.resolve(r); return; }
+              try {
+                Uri uri = Uri.parse("content://media/external/audio/albumart/" + albumId);
+                Bitmap bitmap = null;
+                if (Build.VERSION.SDK_INT >= 29) bitmap = getContext().getContentResolver().loadThumbnail(uri, new Size(512, 512), null);
+                else { InputStream in = getContext().getContentResolver().openInputStream(uri); if (in != null) { bitmap = android.graphics.BitmapFactory.decodeStream(in); in.close(); } }
+                String image = "";
+                if (bitmap != null) { ByteArrayOutputStream out = new ByteArrayOutputStream(); bitmap.compress(Bitmap.CompressFormat.JPEG, 88, out); image = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP); bitmap.recycle(); }
+                JSObject r = new JSObject(); r.put("cover", image); call.resolve(r);
+              } catch (Exception e) { JSObject r = new JSObject(); r.put("cover", ""); call.resolve(r); }
             }
           }
           EOF
