@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GORDIN PLAYER/<title>
+<title>GORDIN PLAYER</title>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Russo+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#030504;--card:#0a0f0a;--ink:#f2f7f0;--mute:#9aa99a;--acc:#4cf01a;--accl:#b9ff5a;--gold:#f2b134;
@@ -107,7 +107,7 @@ li .x{color:var(--mute);width:28px;height:28px}
  </div>
  <main class="player">
   <div class="viz"><canvas id="cv" width="760" height="760"></canvas><div class="disc" id="dsc" data-logo="120"></div></div>
-  <div class="meta"><div><h2 id="ti">Nenhuma música</h2><p id="ar">PG SOM MIX</p></div><button class="heart" id="hr" aria-label="Favoritar"><svg class="i" data-i="heart"></svg></button></div>
+  <div class="meta"><div><h2 id="ti">Nenhuma música</h2><p id="ar">GORDIN PLAYER</p></div><button class="heart" id="hr" aria-label="Favoritar"><svg class="i" data-i="heart"></svg></button></div>
   <div class="prog"><span id="cu">0:00</span><input type="range" id="sk" min="0" max="100" step=".1" value="0" aria-label="Posição"><span id="du">0:00</span></div>
   <div class="ctl"><button id="shuf" aria-label="Aleatório"><svg class="i" data-i="shuffle"></svg></button><button class="nx" id="pv" aria-label="Anterior"><svg class="i" data-i="prev"></svg></button><button class="big" id="pp" aria-label="Tocar"><svg class="i" data-i="play"></svg></button><button class="nx" id="nx" aria-label="Próxima"><svg class="i" data-i="next"></svg></button><button id="rep" aria-label="Repetir"><svg class="i" data-i="repeat"></svg></button></div>
   <div class="timer"><button id="tm" class="chip" aria-expanded="false"><svg class="i" data-i="timer"></svg><span id="tml">Temporizador</span></button><div class="chips" id="chips" hidden><button class="chip" data-m="15">15 min</button><button class="chip" data-m="30">30 min</button><button class="chip" data-m="45">45 min</button><button class="chip" data-m="60">60 min</button><button class="chip" data-m="0">Desligar</button></div></div>
@@ -120,7 +120,7 @@ li .x{color:var(--mute);width:28px;height:28px}
  </div>
 </div>
 <div class="bar">
- <div class="mini"><div class="th" id="mth" data-logo="20"></div><div style="min-width:0"><b id="mt">Nenhuma música</b><small id="ma">PG SOM MIX</small></div></div>
+ <div class="mini"><div class="th" id="mth" data-logo="20"></div><div style="min-width:0"><b id="mt">Nenhuma música</b><small id="ma">GORDIN PLAYER</small></div></div>
  <div class="bc"><button id="pv2" aria-label="Anterior"><svg class="i" data-i="prev"></svg></button><button class="big" id="pp2" aria-label="Tocar"><svg class="i" data-i="play"></svg></button><button id="nx2" aria-label="Próxima"><svg class="i" data-i="next"></svg></button></div>
  <div class="bv"><svg class="i" data-i="vol"></svg><input type="range" id="bv" min="0" max="1" step=".005" aria-label="Volume"></div>
 </div>
@@ -140,13 +140,13 @@ function render(){const k=ids(),ul=$("#ls");ul.innerHTML="";
  $("#em").style.display=k.length?"none":"block";if(!k.length&&T.length)$("#em").textContent="Nenhuma música aqui ainda.";else if(!T.length)$("#em").innerHTML="Sua playlist está vazia.<br>Use o + para escolher músicas ou a pasta para adicionar uma pasta inteira.";
  k.forEach(i=>{const t=T[i],h=(t.id*53)%360,li=document.createElement("li");if(i===cur)li.className="cur";
   li.innerHTML=`<div class="th" style="background:${t.cover?`url(${t.cover}) center/cover`:`linear-gradient(135deg,hsl(${h} 70% 22%),hsl(${h+50} 80% 42%))`}">${t.cover?"":logo(15)}</div><div class="tx"><b></b><small></small></div><span class="tm">${t.dur?fmt(t.dur):""}</span><button class="x" aria-label="Remover"><svg class="i"></svg></button>`;
-  li.querySelector("b").textContent=t.name;li.querySelector("small").textContent=t.artist||"PG SOM MIX";S("x",li.querySelector(".x svg"));
+  li.querySelector("b").textContent=t.name;li.querySelector("small").textContent=t.artist||"GORDIN PLAYER";S("x",li.querySelector(".x svg"));
   li.querySelector(".x").onclick=e=>{e.stopPropagation();rm(i)};li.onclick=()=>load(i,true);ul.append(li)})}
 $("#fo").onchange=e=>add(e);$("#fi").onchange=add;function add(e){const fs=[...e.target.files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|wav|ogg|flac|aac|opus|wma)$/i.test(f.name)).sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));if(!fs.length){e.target.value="";return toast("Nenhuma música encontrada")}for(const f of fs){const t={id:++uid,name:f.name.replace(/\.[^.]+$/,""),url:URL.createObjectURL(f),dur:0,fav:false,cover:null};T.push(t);readCover(f,t);const x=new Audio();x.preload="metadata";x.onloadedmetadata=()=>{t.dur=x.duration;render()};x.src=t.url}e.target.value="";render();if(cur<0&&T.length)load(0,false)};
 function readCover(f,t){try{jsmediatags.read(f,{onSuccess:r=>{const pc=r.tags.picture;if(r.tags.artist)t.artist=r.tags.artist;if(pc)t.cover=URL.createObjectURL(new Blob([new Uint8Array(pc.data)],{type:pc.format}));render();info()},onError:()=>{}})}catch(e){}}
 function rm(i){URL.revokeObjectURL(T[i].url);T.splice(i,1);if(i===cur){a.pause();cur=-1;if(T.length)load(Math.min(i,T.length-1),false);else{a.removeAttribute("src");info()}}else if(i<cur)cur--;render()}
 function load(i,go){cur=i;a.src=T[i].url;R=R.filter(x=>x!==T[i].id);if(go)R.push(T[i].id);info();render();if(go)a.play().catch(()=>{})}
-function info(){const t=T[cur];const set=(el,sz)=>{const c=t&&t.cover;el.style.background=c?`url(${c}) center/cover`:"";el.innerHTML=c?"":logo(sz)};set($("#dsc"),120);set($("#mth"),20);$("#ti").textContent=$("#mt").textContent=t?t.name:"Nenhuma música";$("#ar").textContent=$("#ma").textContent=t&&t.artist||"PG SOM MIX";$("#hr").classList.toggle("on",!!(t&&t.fav));if(!t){$("#sk").value=0;$("#cu").textContent=$("#du").textContent="0:00";$("#sk").style.setProperty("--p","0%")}}
+function info(){const t=T[cur];const set=(el,sz)=>{const c=t&&t.cover;el.style.background=c?`url(${c}) center/cover`:"";el.innerHTML=c?"":logo(sz)};set($("#dsc"),120);set($("#mth"),20);$("#ti").textContent=$("#mt").textContent=t?t.name:"Nenhuma música";$("#ar").textContent=$("#ma").textContent=t&&t.artist||"GORDIN PLAYER";$("#hr").classList.toggle("on",!!(t&&t.fav));if(!t){$("#sk").value=0;$("#cu").textContent=$("#du").textContent="0:00";$("#sk").style.setProperty("--p","0%")}}
 function step(d){if(!T.length)return;let k;if(shuf&&T.length>1){do{k=Math.floor(Math.random()*T.length)}while(k===cur)}else k=(cur+d+T.length)%T.length;load(k,true)}
 const tog=()=>{if(cur<0)return;a.paused?a.play().catch(()=>{}):a.pause()};
 $("#pp").onclick=$("#pp2").onclick=tog;$("#nx").onclick=$("#nx2").onclick=()=>step(1);$("#pv").onclick=$("#pv2").onclick=()=>{a.currentTime>3?a.currentTime=0:step(-1)};
