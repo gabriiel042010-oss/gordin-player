@@ -1,4 +1,5 @@
 name: Gerar APK
+# Build and validate the current GORDIN PLAYER 2.0 development branch
 on:
   workflow_dispatch:
   push:
