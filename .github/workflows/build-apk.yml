@@ -124,7 +124,7 @@ jobs:
             }
             @PluginMethod
             public void cover(PluginCall call) {
-              long albumId = (long) call.getDouble("albumId", -1.0);
+              long albumId = call.getDouble("albumId", -1.0).longValue();
               if (albumId < 0) { JSObject r = new JSObject(); r.put("cover", ""); call.resolve(r); return; }
               try {
                 Uri uri = Uri.parse("content://media/external/audio/albumart/" + albumId);
