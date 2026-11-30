@@ -57,8 +57,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 .add{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;border:1px solid #2a352a;color:var(--ink);cursor:pointer}
 .add input{position:absolute;opacity:0;width:1px;height:1px}.add:focus-within{outline:2px solid var(--acc)}
 ul{list-style:none;margin:0;padding:0;max-height:470px;overflow-y:auto}
-li{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:10px;cursor:pointer}
-li.cur{background:color-mix(in srgb,var(--acc) 15%,#000)}
+li{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:10px;cursor:pointer}li.cur{background:color-mix(in srgb,var(--acc) 15%,#000)}
 .th{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;flex:none}
 .tx{flex:1;min-width:0}.tx b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tx small{color:var(--acc)}.tm{color:var(--mute);font-size:.85rem}li.cur .tm{color:var(--acc)}
@@ -91,6 +90,81 @@ dialog{width:min(390px,calc(100vw - 32px));border:1px solid var(--acc);border-ra
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:640px){html,body{width:100%;min-width:0;overflow-x:hidden}.app{width:100%;max-width:none;min-height:100dvh;margin:0;grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "top" "player" "vg" "right";gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px))}.side{width:100%;min-width:0}.top{width:100%;min-width:0}.player{width:100%;min-width:0}.viz{width:min(78vw,340px)}.prog{width:100%;max-width:440px}.ctl{gap:clamp(10px,4vw,22px)}.vg{width:100%;max-width:420px;margin:0 auto}.mx{height:108px}.right{width:100%;min-width:0}.pl{min-width:0}.bar{width:calc(100% - 16px);max-width:none;margin:0 8px calc(8px + env(safe-area-inset-bottom,0px));grid-template-columns:minmax(0,1fr) auto}.mini{min-width:0}.bc{gap:12px}}
 @media(prefers-reduced-motion:reduce){.intro{display:grid!important;animation:introAway .35s ease .85s forwards!important}.intro strong{animation:welcome .35s ease both!important}.spark{display:none!important}.app,.bar{opacity:0;animation:appReveal .4s ease .7s forwards!important}.player.is-playing .disc{animation:none!important}button,.add{transition:none!important}}
+
+/* GORDIN PLAYER 2.0 — refinamento visual das áreas fora do player */
+:root{--surface:#0b120d;--surface2:#101a12;--line:color-mix(in srgb,var(--acc) 22%,#263126);--soft-shadow:0 14px 36px #0007}
+body{background:radial-gradient(ellipse at 18% 8%,color-mix(in srgb,var(--acc) 9%,#071008),transparent 42%),radial-gradient(ellipse at 88% 92%,#10150d,transparent 38%),var(--bg)}
+.box.side,.right .pl{background:linear-gradient(155deg,color-mix(in srgb,var(--surface2) 92%,var(--acc)),#070b08 78%);border:1px solid var(--line);box-shadow:var(--soft-shadow)}
+.side{border-radius:24px;padding:20px 14px}
+.side .logo{margin-bottom:24px}
+.nav{gap:8px}
+.nav button{min-height:46px;padding:11px 13px;border-radius:14px;color:#c6d2c4;font-weight:500;transition:background .2s,border-color .2s,transform .2s}
+.nav button.on{color:var(--ink);background:linear-gradient(100deg,color-mix(in srgb,var(--acc) 22%,#0b130c),color-mix(in srgb,var(--acc) 7%,#090d09));border-color:color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:inset 3px 0 var(--acc),0 5px 18px #0004}
+.nav button:hover{background:color-mix(in srgb,var(--acc) 12%,#0a100b);transform:translateX(2px)}
+.tema{padding:18px 5px 2px;font-weight:700;letter-spacing:.1em}
+.tema select{min-height:42px;border-radius:12px;background:#080e09;border-color:var(--line)}
+.top{gap:12px}
+.search{height:50px;border-radius:16px;background:#0b120d;border-color:var(--line);box-shadow:0 7px 22px #0004}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 12%,transparent)}
+.top>button{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:15px;background:#0b120d}
+.top>button:hover{background:color-mix(in srgb,var(--acc) 12%,#0b120d);border-color:var(--acc)}
+.right{gap:14px}
+.right .pl{border-radius:22px;padding:16px 13px}
+.plh{font-size:.94rem;font-weight:700;letter-spacing:.1em;padding:0 8px 13px}
+.libtabs{gap:8px;padding-bottom:12px}
+.libtabs button{flex:1;border-radius:12px;padding:10px 9px;background:#080e09;border-color:var(--line);font-weight:600}
+.libtabs button.on{background:color-mix(in srgb,var(--acc) 15%,#081009);border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.categoryTabs{gap:20px;border-color:#263329}
+.categoryTabs button{font-weight:600;padding:9px 1px}
+.librarySortBar select{border-radius:10px;background:#0b130c;border-color:var(--line)}
+#ls{padding:3px;scrollbar-color:color-mix(in srgb,var(--acc) 35%,#293329) transparent}
+#ls li{margin:4px 0;padding:10px;border:1px solid transparent;border-radius:14px;transition:background .18s,border-color .18s}
+#ls li:hover{background:#111b12;border-color:#263629}
+#ls li.cur{background:color-mix(in srgb,var(--acc) 12%,#0b120d);border-color:color-mix(in srgb,var(--acc) 32%,transparent)}
+#ls .th{border-radius:12px;background-color:#111b12!important;border:1px solid #263629}
+#ls .tx b{font-weight:700}
+#ls .tx small{display:block;margin-top:3px;color:var(--mute);font-size:.78rem}
+#ls .tm{font-variant-numeric:tabular-nums}
+.folderIcon{width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--acc) 15%,#101810);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent)}
+#ls .x{border-radius:9px;background:#111a12}
+#ls .favToggle{background:transparent}
+#ls .libPick{accent-color:var(--acc)}
+#em.empty{margin:12px 4px;border:1px dashed #334334;border-radius:16px;background:#0a110b}
+.libActions{border-radius:14px;background:#0b130d;border:1px solid var(--line)}
+.libActions button{border-radius:11px}
+.add{border-radius:12px;background:#101a12;border-color:var(--line)}
+.bar{border-radius:20px;background:#080e0dee;border-color:var(--line);box-shadow:0 12px 34px #0008}
+.mini .th{border-radius:12px}
+.bc button:not(.big){width:42px;height:42px;border-radius:12px;background:#101a12}
+.toolrow button,.eqPresets button{padding:9px 12px;border-radius:11px;background:#101810;border:1px solid var(--line)}
+.diagGrid div{border:1px solid #263629;border-radius:13px;background:#0b130d}
+.toast{border-radius:14px;box-shadow:0 8px 28px #0008}
+.noticePanel,dialog{border-radius:20px;background:linear-gradient(145deg,#101a12,#070c08);border-color:var(--line)}
+dialog menu button{border:1px solid var(--line);border-radius:11px;background:#111a12}
+@media(max-width:940px){
+ .side{border-radius:18px}
+ .side .logo{margin-right:10px}
+ .nav{gap:6px}
+ .nav button{border-radius:12px}
+ .tema{padding:10px 4px 0}
+ .right .pl{border-radius:18px}
+}
+@media(max-width:640px){
+ .app{gap:10px}
+ .side{gap:9px;padding:10px;border-radius:18px}
+ .side .logo{font-size:40px!important;margin:0 6px 0 0}
+ .nav{flex:1 1 100%;width:100%;order:2;gap:6px;padding-bottom:2px}
+ .nav button{flex:1 0 auto;justify-content:center;min-height:42px;padding:9px 11px}
+ .tema{order:3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 3px}
+ .tema select{width:auto;min-width:118px;margin:0}
+ .top{gap:8px}
+ .search{height:46px;padding:0 12px}
+ .top>button{width:42px;height:42px;border-radius:13px}
+ .right .pl{padding:12px 9px}
+ #ls li{padding:9px 7px}
+ .bar{border-radius:16px}
+}
+
 </style>
 </head>
 <body>
@@ -117,8 +191,7 @@ dialog{width:min(390px,calc(100vw - 32px));border:1px solid var(--acc);border-ra
   <div class="meta"><div><h2 id="ti">Nenhuma música</h2><p id="ar">GORDIN PLAYER</p></div><button class="heart" id="hr" aria-label="Favoritar"><svg class="i" data-i="heart"></svg></button></div>
   <div class="prog"><span id="cu">0:00</span><input type="range" id="sk" min="0" max="100" step=".1" value="0" aria-label="Posição"><span id="du">0:00</span></div>
   <div class="ctl"><button id="shuf" aria-label="Aleatório"><svg class="i" data-i="shuffle"></svg></button><button class="nx" id="pv" aria-label="Anterior"><svg class="i" data-i="prev"></svg></button><button class="big" id="pp" aria-label="Tocar"><svg class="i" data-i="play"></svg></button><button class="nx" id="nx" aria-label="Próxima"><svg class="i" data-i="next"></svg></button><button id="rep" aria-label="Repetir"><svg class="i" data-i="repeat"></svg></button></div>
-  <div class="timer"><button id="tm" class="chip" aria-expanded="false"><svg class="i" data-i="timer"></svg><span id="tml">Temporizador</span></button><div class="chips" id="chips" hidden><button class="chip" data-m="15">15 min</button><button class="chip" data-m="30">30 min</button><button class="chip" data-m="45">45 min</button><button class="chip" data-m="60">60 min</button><button class="chip" data-m="0">Desligar</button><button class="chip" id="endTrackTimer">Fim da faixa atual</button></div><div class="toolrow"><button class="chip" id="audioTools">Equalizador e análise</button><button class="chip" id="trackInfo">Detalhes / letra</button><label class="chip" for="speedSelect">Velocidade <select id="speedSelect" style="background:#050805;border:0;color:var(--ink)"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label></div></div>
- </main>
+  <div class="timer"><button id="tm" class="chip" aria-expanded="false"><svg class="i" data-i="timer"></svg><span id="tml">Temporizador</span></button><div class="chips" id="chips" hidden><button class="chip" data-m="15">15 min</button><button class="chip" data-m="30">30 min</button><button class="chip" data-m="45">45 min</button><button class="chip" data-m="60">60 min</button><button class="chip" data-m="0">Desligar</button><button class="chip" id="endTrackTimer">Fim da faixa atual</button></div><div class="toolrow"><button class="chip" id="audioTools">Equalizador e análise</button><button class="chip" id="trackInfo">Detalhes / letra</button><label class="chip" for="speedSelect">Velocidade <select id="speedSelect" style="background:#050805;border:0;color:var(--ink)"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label></div></div> </main>
  <div class="right">
   <section class="box pl"><div class="plh"><span id="listTitle">FILA DE MÚSICAS</span><div style="display:flex;gap:8px"><button class="add" id="createPlaylist" title="Salvar a fila como playlist" hidden>♫</button><label class="add" title="Adicionar músicas do aparelho"><svg class="i" data-i="plus"></svg><input type="file" id="fi" accept="audio/*" multiple></label><label class="add" id="folderButton" title="Atualizar biblioteca do celular"><svg class="i" data-i="folder"></svg><input type="file" id="fo" webkitdirectory multiple></label></div></div><div class="libtabs"><button id="queueTab" class="on">Fila atual</button><button id="libraryTab">Biblioteca do celular</button></div><div class="categoryTabs" id="categoryTabs" hidden><button data-category="artist">Artistas</button><button data-category="album">Álbuns</button><button data-category="track">Faixas</button><button data-category="genre">Gêneros</button><button data-category="folder" class="on">Pastas</button></div><div class="librarySortBar" id="librarySortBar" hidden><label for="librarySort">Ordenar por</label><select id="librarySort"><option value="name">Nome (A–Z)</option><option value="artist">Artista</option><option value="duration">Maior duração</option></select></div><ul id="ls"></ul><div class="empty" id="em">Sua fila está vazia.<br>Abra a Biblioteca do celular para escolher uma pasta ou álbum.</div><div class="libActions" id="libActions" hidden><span id="selectionInfo"></span><button id="selectAllLibrary">Selecionar todas</button><button id="addSelectedTracks">＋ Adicionar selecionadas</button><button id="addSelectedGroup">＋ Adicionar grupo</button><button id="clearSelectedTracks">Limpar</button></div></section>
  </div>
@@ -177,8 +250,7 @@ function syncNativePlayback(){
  if(!nativeMediaListener&&pg.addListener){nativeMediaListener=true;pg.addListener("mediaAction",event=>{const action=event&&event.action;if(action==="play")a.play().catch(()=>{});else if(action==="pause")a.pause();else if(action==="next")step(1);else if(action==="previous")step(-1)}).catch(()=>{nativeMediaListener=false})}
 }
 function stopNativePlayback(){const pg=nativeMusic();if(pg&&pg.stopPlayback)pg.stopPlayback().catch(()=>{});nativePlaybackStarted=false}
-function updateMediaSession(){if(cur<0)return;const t=T[cur];try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:t.name||"GORDIN PLAYER",artist:t.artist||"Artista desconhecido",album:t.album||"GORDIN PLAYER",artwork:t.cover?[{src:t.cover}]:[]});navigator.mediaSession.playbackState=a.paused?"paused":"playing";for(const [action,handler] of [["play",()=>a.play()],["pause",()=>a.pause()],["previoustrack",()=>step(-1)],["nexttrack",()=>step(1)]])try{navigator.mediaSession.setActionHandler(action,handler)}catch(e){}}}catch(e){}syncNativePlayback()}
-function info(){const t=T[cur],set=el=>{const c=t&&t.cover;el.style.background=c?`url("${c}") center/cover`:"";el.innerHTML=c?"":'<span class="coverFallback">♫</span>'};if(t&&t.native&&!t.cover)loadCover(t);set($("#dsc"));set($("#mth"));$("#ti").textContent=$("#mt").textContent=t?t.name:"Nenhuma música";$("#ar").textContent=$("#ma").textContent=t&&t.artist||"GORDIN PLAYER";$("#hr").classList.toggle("on",!!(t&&t.fav));if(!t){$("#sk").value=0;$("#cu").textContent=$("#du").textContent="0:00";$("#sk").style.setProperty("--p","0%")}updateMediaSession()}
+function updateMediaSession(){if(cur<0)return;const t=T[cur];try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:t.name||"GORDIN PLAYER",artist:t.artist||"Artista desconhecido",album:t.album||"GORDIN PLAYER",artwork:t.cover?[{src:t.cover}]:[]});navigator.mediaSession.playbackState=a.paused?"paused":"playing";for(const [action,handler] of [["play",()=>a.play()],["pause",()=>a.pause()],["previoustrack",()=>step(-1)],["nexttrack",()=>step(1)]])try{navigator.mediaSession.setActionHandler(action,handler)}catch(e){}}}catch(e){}syncNativePlayback()}function info(){const t=T[cur],set=el=>{const c=t&&t.cover;el.style.background=c?`url("${c}") center/cover`:"";el.innerHTML=c?"":'<span class="coverFallback">♫</span>'};if(t&&t.native&&!t.cover)loadCover(t);set($("#dsc"));set($("#mth"));$("#ti").textContent=$("#mt").textContent=t?t.name:"Nenhuma música";$("#ar").textContent=$("#ma").textContent=t&&t.artist||"GORDIN PLAYER";$("#hr").classList.toggle("on",!!(t&&t.fav));if(!t){$("#sk").value=0;$("#cu").textContent=$("#du").textContent="0:00";$("#sk").style.setProperty("--p","0%")}updateMediaSession()}
 function step(d){if(!T.length)return;let k;if(Array.isArray(playlistQueueKeys)&&playlistQueueKeys.length){const available=playlistQueueKeys.map(key=>T.findIndex(t=>trackKey(t)===key)).filter(i=>i>=0);if(!available.length){playlistQueueKeys=null;return toast("As músicas desta playlist não estão disponíveis")}const pos=available.indexOf(cur);if(shuf&&available.length>1){do{k=available[Math.floor(Math.random()*available.length)]}while(k===cur)}else{k=available[(Math.max(0,pos)+d+available.length)%available.length]}}else if(shuf&&T.length>1){do{k=Math.floor(Math.random()*T.length)}while(k===cur)}else k=(cur+d+T.length)%T.length;load(k,true,Array.isArray(playlistQueueKeys)&&playlistQueueKeys.length>0)}
 const tog=()=>{if(cur<0){if(nativeMusic())scanDevice();else toast("Adicione uma música à playlist primeiro");return}a.paused?a.play().catch(()=>toast("Não consegui reproduzir esta música. Tente outra faixa.")):a.pause()};
 $("#pp").onclick=$("#pp2").onclick=tog;$("#nx").onclick=$("#nx2").onclick=()=>step(1);$("#pv").onclick=$("#pv2").onclick=()=>{a.currentTime>3?a.currentTime=0:step(-1)};
@@ -230,4 +302,3 @@ const audioDialog=$("#audioDialog");$("#audioTools").onclick=()=>audioDialog.sho
 </script>
 </body>
 </html>
-
