@@ -140,30 +140,56 @@ jobs:
             }
             @PluginMethod
             public void cover(PluginCall call) {
+              String path = call.getString("path", "");
               long mediaId = call.getLong("mediaId", -1L);
               long albumId = call.getDouble("albumId", -1.0).longValue();
               Bitmap bitmap = null;
+              android.media.MediaMetadataRetriever retriever = new android.media.MediaMetadataRetriever();
               try {
-                // Read embedded artwork through the MediaStore content URI.
-                if (mediaId >= 0) {
-                  Uri audioUri = Uri.withAppendedPath(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, String.valueOf(mediaId));
-                  android.media.MediaMetadataRetriever retriever = new android.media.MediaMetadataRetriever();
+                // Try the real shared-storage file path first (same file AIMP reads).
+                if (path != null && !path.isEmpty()) {
                   try {
-                    retriever.setDataSource(getContext(), audioUri);
+                    retriever.setDataSource(path);
                     byte[] embedded = retriever.getEmbeddedPicture();
                     if (embedded != null) bitmap = android.graphics.BitmapFactory.decodeByteArray(embedded, 0, embedded.length);
-                  } finally { try { retriever.release(); } catch (Exception ignored) {} }
+                  } catch (Exception ignored) { }
                 }
-                // Fall back to the album artwork URI if the file has no embedded image.
+                // If direct path access is restricted, read the MediaStore content URI.
+                if (bitmap == null && mediaId >= 0) {
+                  try {
+                    retriever.setDataSource(getContext(), Uri.withAppendedPath(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, String.valueOf(mediaId)));
+                    byte[] embedded = retriever.getEmbeddedPicture();
+                    if (embedded != null) bitmap = android.graphics.BitmapFactory.decodeByteArray(embedded, 0, embedded.length);
+                  } catch (Exception ignored) { }
+                }
+                try { retriever.release(); } catch (Exception ignored) { }
+                // Last fallback: Android's cached album artwork.
                 if (bitmap == null && albumId >= 0) {
-                  Uri uri = Uri.parse("content://media/external/audio/albumart/" + albumId);
-                  InputStream in = getContext().getContentResolver().openInputStream(uri);
-                  if (in != null) { bitmap = android.graphics.BitmapFactory.decodeStream(in); in.close(); }
+                  try {
+                    Uri artUri = Uri.parse("content://media/external/audio/albumart/" + albumId);
+                    InputStream in = getContext().getContentResolver().openInputStream(artUri);
+                    if (in != null) { bitmap = android.graphics.BitmapFactory.decodeStream(in); in.close(); }
+                  } catch (Exception ignored) { }
                 }
                 String image = "";
-                if (bitmap != null) { ByteArrayOutputStream out = new ByteArrayOutputStream(); bitmap.compress(Bitmap.CompressFormat.JPEG, 88, out); image = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP); bitmap.recycle(); }
-                JSObject r = new JSObject(); r.put("cover", image); call.resolve(r);
-              } catch (Exception e) { if (bitmap != null) bitmap.recycle(); JSObject r = new JSObject(); r.put("cover", ""); call.resolve(r); }
+                if (bitmap != null) {
+                  ByteArrayOutputStream out = new ByteArrayOutputStream();
+                  bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out);
+                  image = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+                  bitmap.recycle();
+                }
+                JSObject r = new JSObject();
+                r.put("cover", image);
+                call.resolve(r);
+              } catch (Exception e) {
+                if (bitmap != null) bitmap.recycle();
+                JSObject r = new JSObject();
+                r.put("cover", "");
+                r.put("error", e.getMessage() == null ? "cover_read_failed" : e.getMessage());
+                call.resolve(r);
+              } finally {
+                try { retriever.release(); } catch (Exception ignored) { }
+              }
             }
           }
           EOF
