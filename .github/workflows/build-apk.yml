@@ -210,7 +210,7 @@ jobs:
                 intent.putExtra("artist", call.getString("artist", "Artista desconhecido"));
                 intent.putExtra("album", call.getString("album", "GORDIN PLAYER"));
                 intent.putExtra("playing", call.getBoolean("playing", false));
-                if (Build.VERSION.SDK_INT >= 26) getContext().startForegroundService(intent);
+                if (Build.VERSION.SDK_INT >= 26 && !PGPlaybackService.isRunning()) getContext().startForegroundService(intent);
                 else getContext().startService(intent);
                 call.resolve();
               } catch (Exception e) {
@@ -262,6 +262,8 @@ jobs:
           import android.os.IBinder;
           import androidx.annotation.Nullable;
           public class PGPlaybackService extends Service {
+            private static volatile boolean running = false;
+            static boolean isRunning() { return running; }
             static final String ACTION_UPDATE = "com.pgmusic.app.PLAYBACK_UPDATE";
             static final String ACTION_STOP = "com.pgmusic.app.PLAYBACK_STOP";
             private static final String CHANNEL = "gordin_player_playback";
@@ -271,6 +273,7 @@ jobs:
             private boolean playing = false;
             @Override public void onCreate() {
               super.onCreate();
+              running = true;
               createChannel();
               session = new MediaSession(this, "GORDIN PLAYER");
               session.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
@@ -344,6 +347,7 @@ jobs:
               }
             }
             @Override public void onDestroy() {
+              running = false;
               if (session != null) { session.setActive(false); session.release(); session = null; }
               super.onDestroy();
             }
