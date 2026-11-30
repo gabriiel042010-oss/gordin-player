@@ -79,6 +79,7 @@ jobs:
           import java.io.ByteArrayOutputStream;
           import java.io.InputStream;
           import androidx.core.content.ContextCompat;
+          import androidx.core.app.ActivityCompat;
           import com.getcapacitor.JSArray;
           import com.getcapacitor.JSObject;
           import com.getcapacitor.PermissionState;
@@ -191,6 +192,13 @@ jobs:
               } finally {
                 try { retriever.release(); } catch (Exception ignored) { }
               }
+            }
+            @PluginMethod
+            public void requestNotificationPermission(PluginCall call) {
+              if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(getContext(), Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                if (getActivity() != null) ActivityCompat.requestPermissions(getActivity(), new String[] { Manifest.permission.POST_NOTIFICATIONS }, 9021);
+              }
+              call.resolve();
             }
             @PluginMethod
             public void syncPlayback(PluginCall call) {
